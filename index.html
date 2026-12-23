@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071a16">
+    <title>Al-Qur'an Al-Karim</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Accueil">
+          <span class="brand-mark" aria-hidden="true">ق</span>
+          <span>
+            <strong>AL-QUR'AN</strong>
+            <small>AL-KARIM</small>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Navigation principale">
+          <a class="nav-item active" href="#tracksContainer" aria-current="page">
+            <span class="nav-icon" aria-hidden="true">⌂</span>
+            <span>Sourates</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <span class="status-dot"></span>
+          <span>Quran.com API</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu" type="button" aria-label="Ouvrir le menu">☰</button>
+          <div class="topbar-actions">
+            <label class="reciter-control">
+              <span>Récitant</span>
+              <select id="reciterSelect" aria-label="Choisir un récitant">
+                <option value="">Chargement...</option>
+              </select>
+            </label>
+          </div>
+        </header>
+
+        <div class="content">
+          <section class="hero">
+            <div class="hero-copy">
+              <p class="eyebrow">Écoute & méditation</p>
+              <h1>Le Saint Coran</h1>
+              <p class="hero-description">Découvrez les 114 sourates du Saint Coran, choisies parmi les plus belles récitations.</p>
+              <button id="randomBtn" class="primary-button" type="button">
+                <span aria-hidden="true">✦</span>
+                Surprends-moi
+              </button>
+            </div>
+            <div class="hero-decoration" aria-hidden="true">
+              <span>۞</span>
+            </div>
+          </section>
+
+          <section id="highlight" class="highlight" aria-live="polite"></section>
+
+          <section class="library" aria-labelledby="libraryTitle">
+            <div class="library-header">
+              <div>
+                <p class="section-kicker">Bibliothèque</p>
+                <h2 id="libraryTitle">Toutes les sourates</h2>
+              </div>
+              <div class="library-tools">
+                <label class="search-control">
+                  <span aria-hidden="true">⌕</span>
+                  <input id="searchInput" type="search" placeholder="Rechercher une sourate..." autocomplete="off">
+                </label>
+                <button id="sortBtn" class="sort-button" type="button" title="Trier par nombre de versets">
+                  <span aria-hidden="true">⇅</span>
+                  Versets
+                </button>
+              </div>
+            </div>
+
+            <p id="statusMessage" class="status-message" role="status" aria-live="polite">Chargement des sourates...</p>
+            <p id="trackCount" class="track-count"></p>
+            <main id="tracksContainer" class="tracks-grid" aria-live="polite"></main>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="quran.js" defer></script>
+  </body>
+</html>
